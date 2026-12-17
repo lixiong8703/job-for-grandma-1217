@@ -1,5 +1,8 @@
 // Explain Your Job to Grandma in One Line — make.fun entry. Writes $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
 // Zero dependencies, no network, deterministic.
+// Writer notes: gate and word limit are re-checked before writing,
+// so an over-long edit fails here instead of at grading time.
+// MAKEFUN_OUTPUT_DIR lets local two-run tests stay byte-identical.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { entry } from "./entry.ts";
